@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Threadora | Women's Fashion</title>
+    <style>
+        /* Simple Reset */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+        
+        /* Colors - Warm burgundy palette */
+        :root {
+            --burgundy: #800020;
+            --light-burgundy: #9D2235;
+            --cream: #F5E9E2;
+            --gold: #D4AF37;
+            --dark: #2C1810;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-family: 'Cambria', serif;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--burgundy);
+        }
+        
+        .logo span {
+            color: var(--dark);
+        }
+        
+        .year {
+            font-size: 14px;
+            color: var(--gold);
+            margin-left: 5px;
+        }
+        
+        /* Navigation */
+        nav a {
+            margin-left: 20px;
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+        }
+        
+        nav a:hover {
+            color: var(--burgundy);
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1490481651871-ab68de25d43d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            color: white;
+            padding: 150px 20px 100px;
+            text-align: center;
+            margin-top: 80px;
+        }
+        
+        .hero h1 {
+            font-family: 'Cambria', serif;
+            font-size: 42px;
+            margin-bottom: 20px;
+        }
+        
+        .hero p {
+            font-size: 18px;
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--burgundy);
+            color: white;
+            padding: 12px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+        }
+        
+        .btn:hover {
+            background-color: var(--light-burgundy);
+        }
+        
+        /* Section Titles */
+        .section-title {
+            text-align: center;
+            margin: 40px 0;
+            color: var(--burgundy);
+            font-family: 'Cambria', serif;
+            font-size: 32px;
+        }
+        
+        /* Products */
+        .products {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .product-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .product-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .product-img {
+            height: 250px;
+            width: 100%;
+            background-size: cover;
+            background-position: center;
+        }
+        
+        .product-info {
+            padding: 20px;
+        }
+        
+        .product-info h3 {
+            margin-bottom: 10px;
+            color: var(--dark);
+        }
+        
+        .price {
+            color: var(--burgundy);
+            font-weight: bold;
+            font-size: 18px;
+            margin: 10px 0;
+        }
+        
+        /* Categories */
+        .categories {
+            background-color: var(--cream);
+            padding: 60px 20px;
+        }
+        
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 20px;
+            max-width: 1000px;
+            margin: 40px auto;
+        }
+        
+        .category {
+            background-color: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .category h3 {
+            color: var(--burgundy);
+            margin: 15px 0 10px;
+        }
+        
+        /* About */
+        .about {
+            padding: 60px 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        /* Contact */
+        .contact {
+            background-color: var(--cream);
+            padding: 60px 20px;
+        }
+        
+        .contact-info {
+            max-width: 500px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .contact-item {
+            margin: 20px 0;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .social-icons {
+            margin: 20px 0;
+        }
+        
+        .social-icons a {
+            color: white;
+            margin: 0 10px;
+            font-size: 20px;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 32px;
+            }
+            
+            .product-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .product-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .category-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav a {
+                margin: 0 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="header-content">
+            <div class="logo">Thread<span>ora</span> <span class="year">Est. 2025</span></div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#products">Products</a>
+                <a href="#categories">Categories</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>Modern Women's Fashion</h1>
+        <p>Threadora brings you stylish clothing  for the contemporary women. Established in 2025.</p>
+        <a href="#products" class="btn">Shop Now</a>
+    </section>
+
+    <!-- Products -->
+    <section class="products" id="products">
+        <h2 class="section-title">Featured Products</h2>
+        <div class="product-grid">
+            <!-- Top -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://i.pinimg.com/1200x/ce/6b/cf/ce6bcf8afd61d6d5c22666e81334d8b8.jpg');"></div>
+                <div class="product-info">
+                    <h3>Blouse</h3>
+                    <p> Champagne Elegant silk top for any occasion</p>
+                    <div class="price"> 800 EGP </div>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <!-- Trousers -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/7c/9e/9a/7c9e9a3a79ff2610759c619951c15703.jpg');"></div>
+                <div class="product-info">
+                    <h3>Wide Leg Trousers</h3>
+                    <p>Comfortable and stylish trousers</p>
+                    <div class="price"> 900 EGP </div>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <!-- Skirts -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://i.pinimg.com/736x/88/b2/32/88b2320e698963e645375f7bf15d42fa.jpg');"></div>
+                <div class="product-info">
+                    <h3> Skirt</h3>
+                    <p>Perfect skirt for work or casual outings</p>
+                    <div class="price"> 500 EGP</div>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+            
+            <!-- Denims -->
+            <div class="product-card">
+                <div class="product-img" style="background-image: url('https://i.pinimg.com/1200x/4b/51/cb/4b51cbd93b6532886b2762156353fd5f.jpg');
+  background-size: cover;
+  background-position: center;
+}');"></div>
+                <div class="product-info">
+                    <h3>Denim  jeans </h3>
+                    <p>Classic denim  jeans for everyday style</p>
+                    <div class="price"> 1,000 EGP </div>
+                    <a href="#" class="btn">Add to Cart</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories -->
+    <section class="categories" id="categories">
+        <h2 class="section-title">Our Categories</h2>
+        <div class="category-grid">
+            <div class="category">
+                <div style="height: 150px; background-image: url('https://i.pinimg.com/1200x/37/f5/58/37f558fb459ea3633820cbae6ee59637.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+                <h3>Tops</h3>
+                <p>Blouses, shirts, and casual tops</p>
+            </div>
+            
+            <div class="category">
+                <div style="height: 150px; background-image: url('https://i.pinimg.com/736x/7c/9e/9a/7c9e9a3a79ff2610759c619951c15703.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+                <h3>Bottoms</h3>
+                <p>Pants, shorts, and leggings</p>
+            </div>
+            
+            <div class="category">
+                <div style="height: 150px; background-image: url('https://i.pinimg.com/1200x/a6/22/c3/a622c32a3daee3573070c15cb2bdcdcc.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+                <h3>Trousers</h3>
+                <p>Formal and casual trousers</p>
+            </div>
+            
+            <div class="category">
+                <div style="height: 150px; background-image: url('https://i.pinimg.com/736x/ff/2c/59/ff2c59473e11994559837cc92cf61446.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+                <h3>Skirts</h3>
+                <p>Midi, mini, and maxi skirts</p>
+            </div>
+    
+            
+            <div class="category">
+                <div style="height: 150px; background-image: url('https://i.pinimg.com/736x/70/a0/ad/70a0ad4eda5deaee05f236fa0d0a0a21.jpg'); background-size: cover; background-position: center; border-radius: 8px;"></div>
+                <h3>Denims</h3>
+                <p>Jeans</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2 class="section-title">About Threadora</h2>
+        <p>Threadora was established in 2025 with a vision to provide modern women with stylish, comfortable, and affordable fashion.</p>
+        <p>We specialize in clothes that celebrate contemporary style while maintaining quality and comfort.</p>
+        <p>Our collections are designed for the modern woman who values both fashion and function.</p>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <div class="contact-info">
+            <div class="contact-item">
+                <h3>Email</h3>
+                <p>threadora@gmail.com</p>
+            </div>
+            
+            <div class="contact-item">
+                <h3>Phone</h3>
+                <p>01141641682</p>
+            </div>
+            
+            <div class="contact-item">
+                
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Thread<span>ora</span></div>
+        <p>Modern Women's Fashion </p>
+        
+        <div class="social-icons">
+            <a href="#">FB</a>
+            <a href="#">IG</a>
+            <a href="#">TW</a>
+        </div>
+        
+        <p>&copy; 2025 Threadora. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Simple smooth scrolling
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetSection = document.querySelector(targetId);
+                window.scrollTo({
+                    top: targetSection.offsetTop - 80,
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
